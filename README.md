@@ -31,7 +31,7 @@ Build and start the containers in detached mode:
 docker compose up -d --build
 ```
 
-Once running, access the application at `http://localhost:8080` (or the `HOST_PORT` you configured).
+Once running, access the application at `http://localhost:3000` (or the `HOST_PORT` you configured).
 
 ## Useful Commands
 
