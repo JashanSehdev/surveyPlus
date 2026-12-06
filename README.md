@@ -22,7 +22,7 @@ cp .env.example .env
 ```
 
 Open `.env` and set the required variables:
-* `HOST_PORT`: The local port to expose the app (default: `8080`)
+* `SERVER_PORT`: The local port to expose the app (default: `3001`)
 * `DB_PASSWORD`: Password for the database service
 
 ### 3. Start the project
