@@ -23,7 +23,10 @@ cp .env.example .env
 
 Open `.env` and set the required variables:
 * `SERVER_PORT`: The local port to expose the app (default: `3001`)
-* `DB_PASSWORD`: Password for the database service
+* `POSTGRES_PASSWORD`: Password for the database service
+* `POSTGRES_USER`: Database User (eg: postgres)
+* `POSTGRES_DB` :  Default Database when You start this project
+
 
 ### 3. Start the project
 Build and start the containers in detached mode:

@@ -3,7 +3,7 @@ services:
     image: postgres:15-alpine
     container_name: database
     env_file:
-      - .env.example
+      - .env
     environment:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
@@ -31,9 +31,7 @@ services:
     image: nest-server
     container_name: survey-server
     ports:
-      - "3001:3001"
-    environment:
-      - PORT=3001
+      - "${SERVER_PORT}:${SERVER_PORT}"
     networks:
       - survey-network
     env_file:
