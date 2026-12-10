@@ -57,11 +57,11 @@ export class AnswersSchema1796749615807 implements MigrationInterface {
                                 ],
                                 uniques : [
                                     {
-                                        name : 'unique_question_answers',
+                                        name : 'uq_answer_response_question',
                                         columnNames : ['id', 'survey_id']
                                     },
                                     {
-                                        name : 'unique_answer_response',
+                                        name : 'uq_answer_response',
                                         columnNames : ['question_id', 'response_id']
                                     }
                                 ]

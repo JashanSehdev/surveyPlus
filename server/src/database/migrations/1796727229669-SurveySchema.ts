@@ -27,7 +27,7 @@ export class SurveySchema1796727229669 implements MigrationInterface {
                                 name : 'program',
                                 type : 'enum',
                                 enum : ['BTECH', 'MTECH'],
-                                default : "'ADMIN'"
+                                enumName : 'survey_program_enum'
                             },
                             {
                                 name : 'created_by',
@@ -37,7 +37,8 @@ export class SurveySchema1796727229669 implements MigrationInterface {
                                 name : 'status',
                                 type : 'enum',
                                 enum : ['PUBLISHED', 'DRAFT'],
-                                default : "'DRAFT'"
+                                default : "'DRAFT'",
+                                enumName : "survey_status_enum"
                             },
                             {
                                 name : 'is_deactivated',
@@ -97,6 +98,8 @@ export class SurveySchema1796727229669 implements MigrationInterface {
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.query(`DROP TYPE IF EXISTS "survey_status_enum"`);
+        await queryRunner.query(`DROP TYPE IF EXISTS "survey_program_enum"`);
         await queryRunner.dropTable("surveys")
     }
 

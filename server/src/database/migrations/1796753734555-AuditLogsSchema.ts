@@ -14,6 +14,10 @@ export class AuditLogsSchema1796753734555 implements MigrationInterface {
             generationStrategy: 'uuid',
           },
           {
+            name : 'action',
+            type : 'varchar'
+          },
+          {
             name: 'actor_id',
             type: 'uuid',
             
@@ -25,6 +29,7 @@ export class AuditLogsSchema1796753734555 implements MigrationInterface {
           {
             name: 'target_id',
             type: 'uuid',
+            isNullable: true
           },
     
           {
@@ -36,7 +41,7 @@ export class AuditLogsSchema1796753734555 implements MigrationInterface {
         foreignKeys: [
           {
             name: 'fk_user_refreshToken',
-            columnNames: ['user_id'],
+            columnNames: ['actor_id'],
             referencedColumnNames: ['id'],
             referencedTableName: 'users',
           },

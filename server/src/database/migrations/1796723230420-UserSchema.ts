@@ -27,7 +27,8 @@ export class UserSchema1796723230420 implements MigrationInterface {
                         name : 'role',
                         type : 'enum',
                         enum : ['ADMIN', 'CREATOR', 'STUDENT'],
-                        default : "'ADMIN'"
+                        default : "'CREATOR'",
+                        enumName : 'user_role_enum'
                     },
                     {
                         name : 'password_hash',
@@ -49,7 +50,8 @@ export class UserSchema1796723230420 implements MigrationInterface {
                         name : 'program',
                         type : 'enum',
                         enum : ['BTECH', 'MTECH'],
-                        isNullable : true
+                        isNullable : true,
+                        enumName : 'user_program_enum'
                     },
                     {
                         name : 'created_at',
@@ -67,6 +69,8 @@ export class UserSchema1796723230420 implements MigrationInterface {
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.query(`DROP TYPE IF EXISTS "user_role_enum"`);
+        await queryRunner.query(`DROP TYPE IF EXISTS "user_program_enum"`);
         await queryRunner.dropTable('users')
     }
 

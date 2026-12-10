@@ -28,7 +28,7 @@ export class RefreshTokenSchema1796753449566 implements MigrationInterface {
             isNullable: true,
           },
           {
-            name: 'revoke_at',
+            name: 'revoked_at',
             type: 'timestamp',
             isNullable: true,
           },

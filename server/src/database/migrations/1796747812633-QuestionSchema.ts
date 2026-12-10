@@ -24,7 +24,8 @@ export class QuestionSchema1796747812633 implements MigrationInterface {
           {
             name: 'type',
             type: 'enum',
-            enum: ['MULTI_SELECT', 'RATING', 'TEXT']
+            enum: ['MULTI_SELECT', 'RATING', 'TEXT'],
+            enumName : 'question_type_enum'
           },
 
           {
@@ -53,7 +54,7 @@ export class QuestionSchema1796747812633 implements MigrationInterface {
             },
             {
                 name : 'unique_questions',
-                columnNames : ['id, survey_id']
+                columnNames : ['id', 'survey_id']
             }
         ]
       }),
@@ -61,6 +62,7 @@ export class QuestionSchema1796747812633 implements MigrationInterface {
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query ('DROP TYPE IF EXISTS "question_type_enum"')
     await queryRunner.dropTable('questions')
   }
 }
