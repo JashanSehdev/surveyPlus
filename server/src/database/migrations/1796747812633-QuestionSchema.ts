@@ -49,7 +49,7 @@ export class QuestionSchema1796747812633 implements MigrationInterface {
         ],
         uniques:[
             {
-                name : 'unique position',
+                name : 'unique_position',
                 columnNames : ['survey_id', 'position']
             },
             {
@@ -62,7 +62,7 @@ export class QuestionSchema1796747812633 implements MigrationInterface {
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query ('DROP TYPE IF EXISTS "question_type_enum"')
     await queryRunner.dropTable('questions')
+    await queryRunner.query ('DROP TYPE IF EXISTS "question_type_enum"')
   }
 }
