@@ -98,9 +98,9 @@ export class SurveySchema1796727229669 implements MigrationInterface {
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.dropTable("surveys")
         await queryRunner.query(`DROP TYPE IF EXISTS "survey_status_enum"`);
         await queryRunner.query(`DROP TYPE IF EXISTS "survey_program_enum"`);
-        await queryRunner.dropTable("surveys")
     }
 
 }

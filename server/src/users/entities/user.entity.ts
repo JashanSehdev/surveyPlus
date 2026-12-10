@@ -26,7 +26,7 @@ export class User {
     @Column({type : 'boolean'})
     is_active : boolean
 
-    @Column({type : 'enum',enumName: 'user_program_enum ', enum : EProgram, nullable : true })
+    @Column({type : 'enum',enumName: 'user_program_enum', enum : EProgram, nullable : true })
     program : EProgram
 
     @CreateDateColumn()

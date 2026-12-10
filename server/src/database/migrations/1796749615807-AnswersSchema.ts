@@ -32,6 +32,7 @@ export class AnswersSchema1796749615807 implements MigrationInterface {
           {
             name: 'rating_value',
             type: 'integer',
+            isNullable : true
           },
         ],
         

@@ -41,3 +41,14 @@ Once running, access the application at `http://localhost:3000` (or the `HOST_PO
 * **View live logs:** `docker compose logs -f`
 * **Stop the containers:** `docker compose down`
 * **Stop and remove volumes (resets database):** `docker compose down -v`
+
+## Seeded data
+
+30 Students has already been seeded with a one admin user with email
+```bash
+admin@uni.edu.in
+```
+and password
+```bash
+admin
+```

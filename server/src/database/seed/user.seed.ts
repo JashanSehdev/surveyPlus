@@ -1,8 +1,13 @@
-import { errorMonitor } from "events";
 import { User } from "../../users/entities/user.entity.js";
 import { AppDataSource } from "../config/orm.config.js";
 import { EUserRole } from "../../enum/users.role.enum.js";
 import { EProgram } from "../../enum/users.program.enum.js";
+import bcrypt from "bcryptjs";
+
+
+async function hashPass (pass : string) : Promise<string> {
+    return await bcrypt.hash(pass, 10);
+}
 
 const students = [
   'aastik',
@@ -33,7 +38,7 @@ const students = [
     return(
         {
             username : user,
-            email : `${user}.uni.edu.in`,
+            email : `${user}@uni.edu.in`,
             card_id : `${10000 + index}`,
             role : EUserRole.STUDENT,
             program : index % 2 == 0 ? EProgram.BTECH : EProgram.MTECH
@@ -41,11 +46,27 @@ const students = [
     )
 })
 
+const adminInfo = {
+    username : 'admin',
+    email : 'admin@uni.edu.in',
+    role: EUserRole.ADMIN,
+}
+
 async function seedUsers () {
     await AppDataSource.initialize()
 
     try {
         const userRepository = AppDataSource.getRepository(User);
+
+        const existingAdmin = await userRepository.findOneBy({email : adminInfo.email});
+        if (existingAdmin) {
+            console.log("admin already exists");
+        } else {
+            const admin = userRepository.create({...adminInfo, password_hash : await hashPass("admin")});
+            await userRepository.save(admin);
+            console.log("admin has been created");
+        }
+
 
         for (const u of students){
             const existingUser = await userRepository.findOneBy({email : u.email});
