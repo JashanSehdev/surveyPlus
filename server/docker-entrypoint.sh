@@ -1,8 +1,6 @@
 #!/bin/sh
 set -e
 
-echo "Waiting for database..."
-
 npm run migration:run
 
 echo "Running seeders..."

@@ -14,20 +14,20 @@ export class User {
     @Column ({type : 'varchar', unique : true})
     email : string
 
-    @Column ({type : 'varchar', unique : true})
-    card_id : string
+    @Column ({type : 'varchar', unique : true, nullable :true})
+    card_id : string | null
 
-    @Column({type : 'enum', enum : EUserRole})
+    @Column({type : 'enum', enum : EUserRole, enumName : 'user_role_enum'})
     role : EUserRole
 
     @Column({type : 'varchar', nullable: true})
-    password_hash : string
+    password_hash : string | null
 
     @Column({type : 'boolean'})
     is_active : boolean
 
     @Column({type : 'enum',enumName: 'user_program_enum', enum : EProgram, nullable : true })
-    program : EProgram
+    program : EProgram | null
 
     @CreateDateColumn()
     created_at : Date

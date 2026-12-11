@@ -64,25 +64,32 @@ export class UserSchema1796723230420 implements MigrationInterface {
             default: 'CURRENT_TIMESTAMP',
           },
         ],
+        checks: [
+          {
+            name: 'CHK_users_role_credentials',
+            expression: `
+                (
+                    role = 'STUDENT'
+                    AND card_id IS NOT NULL
+                    AND program IS NOT NULL
+                )
+                OR
+                (
+                    role <> 'STUDENT'
+                    AND password_hash IS NOT NULL
+                )
+            `,
+          },
+        ],
       }),
     );
-
-    await queryRunner.query(`
-    ALTER TABLE users
-    ADD CONSTRAINT "CHK_users_role_credentials"
-    CHECK (
-        (role = 'STUDENT' AND card_id IS NOT NULL)
-        OR
-        (role <> 'STUDENT' AND password_hash IS NOT NULL)
-    )
-    `);
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`
-        ALTER TABLE users
-        DROP CONSTRAINT "CHK_users_role_credentials"
-    `);
+    await queryRunner.dropCheckConstraint(
+      'users',
+      'CHK_users_role_credentials',
+    );
     await queryRunner.dropTable('users');
     await queryRunner.query(`DROP TYPE IF EXISTS "user_role_enum"`);
     await queryRunner.query(`DROP TYPE IF EXISTS "user_program_enum"`);

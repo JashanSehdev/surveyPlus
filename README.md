@@ -34,7 +34,7 @@ Build and start the containers in detached mode:
 docker compose up -d --build
 ```
 
-Once running, access the application at `http://localhost:3000` (or the `HOST_PORT` you configured).
+Once running, access the application at `http://localhost:3000` (or the `SERVER_PORT` you configured).
 
 ## Useful Commands
 
@@ -50,5 +50,15 @@ admin@uni.edu.in
 ```
 and password
 ```bash
-admin
+admin@123
+```
+
+One Creator has been seeded 
+```bash
+creator@uni.edu.in
+```
+
+and password
+```bash
+creator
 ```

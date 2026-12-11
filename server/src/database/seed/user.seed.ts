@@ -33,8 +33,14 @@ const students = [
   'shinchain',
   'doreamon',
   'oggy',
-  'japit'
-].map((user, index) => {
+  'japit',
+  'keshav',
+  'david',
+  'raj',
+  'rupali',
+  'suhasini',
+  'michal',
+  ].map((user, index) => {
     return(
         {
             username : user,
@@ -52,6 +58,13 @@ const adminInfo = {
     role: EUserRole.ADMIN,
 }
 
+const creatorInfo = {
+    username : 'creator',
+    email : 'creator@uni.edu.in',
+    role: EUserRole.CREATOR,
+}
+
+
 async function seedUsers () {
     await AppDataSource.initialize()
 
@@ -62,9 +75,19 @@ async function seedUsers () {
         if (existingAdmin) {
             console.log("admin already exists");
         } else {
-            const admin = userRepository.create({...adminInfo, password_hash : await hashPass("admin")});
+            const admin = userRepository.create({...adminInfo, password_hash : await hashPass("admin@123")});
             await userRepository.save(admin);
             console.log("admin has been created");
+        }
+
+        const existingCreator = await userRepository.findOneBy({email : creatorInfo.email});
+
+        if (existingCreator) {
+            console.log('Creator already exists')
+        } else {
+            const creator = userRepository.create({...creatorInfo, password_hash : await hashPass('creator')});
+            await userRepository.save(creator);
+            console.log("creator has been created")
         }
 
 
